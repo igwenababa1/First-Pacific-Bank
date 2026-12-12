@@ -1,0 +1,311 @@
+/**
+ * Institutional Banking & Atmospheric Media Catalog
+ * Unified vault mapping all 15 verified local banking graphics & real photo scenes
+ * alongside contextual banners for emails, documents, receipts, KYC, and vaults.
+ */
+
+export const OFFICIAL_ASSET_ORIGIN =
+  typeof window !== 'undefined' && window.location?.origin
+    ? window.location.origin
+    : 'https://ais-dev-jxjaqzbtle6ty3ekrmhqox-57129186097.europe-west2.run.app';
+
+export type OfficialAssetFraming =
+  | 'seal-round'
+  | 'seal-ribbon'
+  | 'stamp-ink'
+  | 'stamp-parchment-crop'
+  | 'handshake-crop'
+  | 'photo-cover'
+  | 'badge-card';
+
+export interface OfficialBankingMediaItem {
+  id: string;
+  label: string;
+  category: 'trust' | 'approval' | 'verification' | 'treasury' | 'location' | 'partnership';
+  path: string;
+  framing: OfficialAssetFraming;
+  alt: string;
+}
+
+export const OFFICIAL_BANKING_MEDIA = {
+  verifiedReviewsSeal: {
+    id: 'verifiedReviewsSeal',
+    label: 'Verified Reviews Gold Seal',
+    category: 'trust',
+    path: '/assets/aistudio/c4ee0e3e4b8da97e05c9cf0c84d4b939_9bd1df64.jpg',
+    framing: 'seal-round',
+    alt: 'Verified Client Reviews Gold Seal',
+  },
+  satisfactionGuaranteedSeal: {
+    id: 'satisfactionGuaranteedSeal',
+    label: '100% Satisfaction Guaranteed',
+    category: 'trust',
+    path: '/assets/aistudio/5f1bf4068ee3730071b325f5af1b9a8b_c187c374.jpg',
+    framing: 'seal-ribbon',
+    alt: '100% Satisfaction Guaranteed Laurel Seal',
+  },
+  checkmark3DGreen: {
+    id: 'checkmark3DGreen',
+    label: 'Completed Execution Mark',
+    category: 'verification',
+    path: '/assets/aistudio/e57a3eb0f3cac229ff3d171de0c66b50_6dda6723.jpg',
+    framing: 'seal-round',
+    alt: 'Verified Completion Checkmark',
+  },
+  partnershipHandshake: {
+    id: 'partnershipHandshake',
+    label: 'Private Advisory Partnership',
+    category: 'partnership',
+    path: '/assets/aistudio/ec03ee5eddd020f2279b17f0ca754969_e3d03379.jpg',
+    framing: 'handshake-crop',
+    alt: 'Institutional Banking Partnership Handshake',
+  },
+  bestQualitySeal: {
+    id: 'bestQualitySeal',
+    label: 'Guaranteed 100% Best Quality',
+    category: 'trust',
+    path: '/assets/aistudio/e5ec5eb02c4fd5fe1183cfb4d9b3950f_be5e1ced.jpg',
+    framing: 'seal-ribbon',
+    alt: 'Guaranteed 100% Best Quality Sovereign Seal',
+  },
+  approvedParchmentStamp: {
+    id: 'approvedParchmentStamp',
+    label: 'Executive Parchment Approved Stamp',
+    category: 'approval',
+    path: '/assets/aistudio/13c9b8a565eff5786a2209dbf4d28998_579d14cd.jpg',
+    framing: 'stamp-parchment-crop',
+    alt: 'Official Red Approved Ink Impression on Parchment',
+  },
+  treasuryCashStacks: {
+    id: 'treasuryCashStacks',
+    label: 'Treasury Reserve USD Currency Stacks',
+    category: 'treasury',
+    path: '/assets/aistudio/7c625469b48d97cafdba6ace3ea6b36b_e9cf17b0.jpg',
+    framing: 'photo-cover',
+    alt: 'Strapped Federal Reserve Currency Stacks on Oak Desk',
+  },
+  mapPinLocator: {
+    id: 'mapPinLocator',
+    label: 'Branch & Address Geolocation Pin',
+    category: 'location',
+    path: '/assets/aistudio/2159cfb9574b396aadecbd30ca51f5ec_adb2050c.jpg',
+    framing: 'badge-card',
+    alt: 'Verified Branch and Address Geolocation Map Pin',
+  },
+  mobileCashDesk: {
+    id: 'mobileCashDesk',
+    label: 'Mobile Treasury & Instant Settlement Desk',
+    category: 'treasury',
+    path: '/assets/aistudio/9833a0d186182c7efe283a1739e997f6_e26e1886.jpg',
+    framing: 'photo-cover',
+    alt: 'Mobile Banking Device with Reserve USD Currency Notes',
+  },
+  paymentConfirmedBadge: {
+    id: 'paymentConfirmedBadge',
+    label: 'Payment Confirmed Clearing Badge',
+    category: 'approval',
+    path: '/assets/aistudio/1621b5128635d9ebf79a7163e7e7f2e0_c5cb2c6e.jpg',
+    framing: 'badge-card',
+    alt: 'Payment Confirmed Verification Stamp',
+  },
+  trusted100Badge: {
+    id: 'trusted100Badge',
+    label: '100% Trusted Custody Emblem',
+    category: 'trust',
+    path: '/assets/aistudio/48234478af25802f678397eca44af09d_ce176717.jpg',
+    framing: 'seal-ribbon',
+    alt: '100% Trusted Security Compliance Badge',
+  },
+  approvedInkRound: {
+    id: 'approvedInkRound',
+    label: 'Round Green Approved Clearing Ink',
+    category: 'approval',
+    path: '/assets/aistudio/bc8424320c4ea43bf0bc807b155714bc_7d6d6e4e.jpg',
+    framing: 'stamp-ink',
+    alt: 'Circular Green Approved Depository Stamp',
+  },
+  approvedInkOval: {
+    id: 'approvedInkOval',
+    label: 'Oval Green Approved Authorization Stamp',
+    category: 'approval',
+    path: '/assets/aistudio/a84a1b4f1dbe1623692d22602a84f720_bc56fdd7.jpg',
+    framing: 'stamp-ink',
+    alt: 'Oval Green Approved Endorsement Stamp',
+  },
+  verifiedBlueBadge: {
+    id: 'verifiedBlueBadge',
+    label: 'Blue Scalloped KYC Verified Seal',
+    category: 'verification',
+    path: '/assets/aistudio/3fbf4075b391e07eaa00ec5a87647cb5_e5ed0ec4.jpg',
+    framing: 'seal-round',
+    alt: 'Verified KYC Identity Seal',
+  },
+  abundantVaultCash: {
+    id: 'abundantVaultCash',
+    label: 'Institutional Reserve Vault Liquidity',
+    category: 'treasury',
+    path: '/assets/aistudio/d51771f838f0ea0d1cea8c9dad2c6100_00eef216.jpg',
+    framing: 'photo-cover',
+    alt: 'Institutional Cash Liquidity Reserve Packs',
+  },
+} as const satisfies Record<string, OfficialBankingMediaItem>;
+
+export type OfficialBankingMediaKey = keyof typeof OFFICIAL_BANKING_MEDIA;
+
+export const OFFICIAL_BANKING_MEDIA_LIST: OfficialBankingMediaItem[] = Object.values(
+  OFFICIAL_BANKING_MEDIA
+);
+
+/**
+ * Resolves a local `/assets/...` path into a full URL usable in both in-app views,
+ * iframe email previews, and outbound emails.
+ */
+export const resolvePublicAssetUrl = (pathOrUrl: string): string => {
+  if (!pathOrUrl) return '';
+  if (/^(https?:|data:|blob:)/i.test(pathOrUrl)) return pathOrUrl;
+  const cleanPath = pathOrUrl.startsWith('/') ? pathOrUrl : `/${pathOrUrl}`;
+  const origin =
+    typeof window !== 'undefined' && window.location?.origin
+      ? window.location.origin
+      : 'https://ais-dev-jxjaqzbtle6ty3ekrmhqox-57129186097.europe-west2.run.app';
+  return `${origin}${cleanPath}`;
+};
+
+export const NEW_BANKING_IMAGE_URLS = [
+  OFFICIAL_BANKING_MEDIA.treasuryCashStacks.path,
+  OFFICIAL_BANKING_MEDIA.mobileCashDesk.path,
+  OFFICIAL_BANKING_MEDIA.abundantVaultCash.path,
+  "https://www.housingfinance.co.ug/wp-content/uploads/2022/11/hfb-Safety-precautions-at-the-ATM-1024x768.jpg",
+  "https://www.temenos.com/wp-content/uploads/2025/04/Temenos-digital-banking-scaled.jpg",
+  "https://www.datocms-assets.com/163939/1760200402-titelbild-mas-banking-finance-hwz.jpg?w=1920",
+  "https://www.investopedia.com/thmb/jkQJy7DLbDtBqS-odz8YW8vFTq8=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/investmentbank-final-1bbd4ca5d3904dbba5b8b8b19d7d65b8.jpg",
+  "https://www.theforage.com/blog/wp-content/uploads/2023/05/what-explains-the-difference-between-retail-and-commercial-banking-1-1024x768.jpg",
+  "https://cms-assets.themuse.com/media/lead/is-my-money-safe-in-the-bank.png",
+  "https://cdn.corporatefinanceinstitute.com/assets/mobile-banking.jpeg"
+];
+
+export const PREVIOUS_BACKGROUND_IMAGES = [
+  "https://images.unsplash.com/photo-1501167786227-4cba60f6d58f?q=80&w=2940&auto=format&fit=crop",
+  "https://images.unsplash.com/photo-1556742049-0cfed4f7a07d?q=80&w=2940&auto=format&fit=crop",
+  "https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=2940&auto=format&fit=crop",
+  "https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?q=80&w=2942&auto=format&fit=crop",
+  "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=1920&auto=format&fit=crop&ixlib=rb-4.0.3",
+  "https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=1920&auto=format&fit=crop&ixlib=rb-4.0.3"
+];
+
+export const MASTER_WALLPAPERS: string[] = [
+  ...NEW_BANKING_IMAGE_URLS,
+  ...PREVIOUS_BACKGROUND_IMAGES
+];
+
+export const BANKING_CATEGORIZED_ASSETS = {
+  atmAndSecurity: [
+    OFFICIAL_BANKING_MEDIA.treasuryCashStacks.path,
+    OFFICIAL_BANKING_MEDIA.abundantVaultCash.path,
+    "https://www.housingfinance.co.ug/wp-content/uploads/2022/11/hfb-Safety-precautions-at-the-ATM-1024x768.jpg",
+    "https://cms-assets.themuse.com/media/lead/is-my-money-safe-in-the-bank.png"
+  ],
+  commercialAndRetail: [
+    OFFICIAL_BANKING_MEDIA.mobileCashDesk.path,
+    "https://www.temenos.com/wp-content/uploads/2025/04/Temenos-digital-banking-scaled.jpg",
+    "https://www.theforage.com/blog/wp-content/uploads/2023/05/what-explains-the-difference-between-retail-and-commercial-banking-1-1024x768.jpg",
+    "https://www.datocms-assets.com/163939/1760200402-titelbild-mas-banking-finance-hwz.jpg?w=1920"
+  ],
+  uaeAndGlobalWealth: [
+    OFFICIAL_BANKING_MEDIA.abundantVaultCash.path,
+    "https://smartzone.ae/wp-content/uploads/2026/02/Can-Foreigners-Start-a-Business-in-Dubai.jpg",
+    "https://gfmag.com/wp-content/uploads/2023/07/islamic-2022-1200-1651781115-1.jpg"
+  ],
+  investmentAndCorporate: [
+    OFFICIAL_BANKING_MEDIA.treasuryCashStacks.path,
+    "https://www.investopedia.com/thmb/jkQJy7DLbDtBqS-odz8YW8vFTq8=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/investmentbank-final-1bbd4ca5d3904dbba5b8b8b19d7d65b8.jpg"
+  ],
+  tellerAndCustomerHub: [
+    OFFICIAL_BANKING_MEDIA.mobileCashDesk.path,
+    "https://cdn.corporatefinanceinstitute.com/assets/mobile-banking.jpeg"
+  ]
+};
+
+export const EMAIL_HEADER_BANNERS = {
+  skyline: '/assets/banners/skyline_banner.jpg',
+  vault: '/assets/banners/vault_banner.jpg',
+  marble: '/assets/banners/marble_banner.jpg',
+  concierge: '/assets/banners/concierge_banner.jpg',
+  monolith: '/assets/banners/monolith_banner.jpg',
+  brassPlaque: '/assets/banners/brass_plaque_banner.jpg',
+  treasuryCash: '/assets/banners/concierge_banner.jpg',
+  mobileDesk: '/assets/banners/monolith_banner.jpg',
+  abundantVault: '/assets/banners/brass_plaque_banner.jpg',
+} as const;
+
+/**
+ * Returns contextual banner for email alerts, receipts, onboarding, and reserve notices.
+ */
+export const getEmailBannerForContext = (contextText = '', _theme = 'classic'): string => {
+  const ctx = (contextText || '').toLowerCase();
+
+  if (ctx.includes('mobile') || ctx.includes('device') || ctx.includes('app') || ctx.includes('quick') || ctx.includes('check')) {
+    return resolvePublicAssetUrl(EMAIL_HEADER_BANNERS.monolith);
+  }
+  if (ctx.includes('vault') || ctx.includes('reserve') || ctx.includes('certificate') || ctx.includes('solvency') || ctx.includes('liquidity')) {
+    return resolvePublicAssetUrl(EMAIL_HEADER_BANNERS.vault);
+  }
+  if (ctx.includes('credit') || ctx.includes('deposit') || ctx.includes('funding') || ctx.includes('treasury') || ctx.includes('settlement')) {
+    return resolvePublicAssetUrl(EMAIL_HEADER_BANNERS.concierge);
+  }
+  if (ctx.includes('atm') || ctx.includes('cash') || ctx.includes('dispense') || ctx.includes('withdraw')) {
+    return resolvePublicAssetUrl(EMAIL_HEADER_BANNERS.brassPlaque);
+  }
+  if (ctx.includes('wire') || ctx.includes('swift') || ctx.includes('fedwire') || ctx.includes('transit')) {
+    return resolvePublicAssetUrl(EMAIL_HEADER_BANNERS.marble);
+  }
+
+  return resolvePublicAssetUrl(EMAIL_HEADER_BANNERS.skyline);
+};
+
+/**
+ * Returns a curated 3-image banner gallery for email headers so every email
+ * renders multiple distinct First Pacific Bank, N.A. signage & architectural banners.
+ */
+export const getEmailBannerGalleryForContext = (
+  contextText = '',
+  theme = 'classic',
+  customBannerUrl?: string
+): string[] => {
+  const ctx = (contextText || '').toLowerCase();
+  const activeTheme = (theme || 'classic').toLowerCase();
+
+  let pool: string[];
+  if (ctx.includes('cert') || ctx.includes('cd') || ctx.includes('solvency') || ctx.includes('vault') || ctx.includes('reserve')) {
+    pool = [EMAIL_HEADER_BANNERS.vault, EMAIL_HEADER_BANNERS.brassPlaque, EMAIL_HEADER_BANNERS.marble];
+  } else if (ctx.includes('credit') || ctx.includes('deposit') || ctx.includes('funding')) {
+    pool = [EMAIL_HEADER_BANNERS.concierge, EMAIL_HEADER_BANNERS.skyline, EMAIL_HEADER_BANNERS.brassPlaque];
+  } else if (ctx.includes('debit') || ctx.includes('wire') || ctx.includes('swift') || ctx.includes('transfer') || ctx.includes('payment')) {
+    pool = [EMAIL_HEADER_BANNERS.monolith, EMAIL_HEADER_BANNERS.skyline, EMAIL_HEADER_BANNERS.vault];
+  } else if (ctx.includes('security') || ctx.includes('lock') || ctx.includes('mfa') || ctx.includes('reset') || ctx.includes('token')) {
+    pool = [EMAIL_HEADER_BANNERS.vault, EMAIL_HEADER_BANNERS.monolith, EMAIL_HEADER_BANNERS.brassPlaque];
+  } else if (activeTheme === 'chase' || activeTheme === 'bofa' || activeTheme === 'boe') {
+    pool = [EMAIL_HEADER_BANNERS.skyline, EMAIL_HEADER_BANNERS.concierge, EMAIL_HEADER_BANNERS.marble];
+  } else {
+    pool = [EMAIL_HEADER_BANNERS.skyline, EMAIL_HEADER_BANNERS.concierge, EMAIL_HEADER_BANNERS.brassPlaque];
+  }
+
+  const resolvedPool = pool.map(p => resolvePublicAssetUrl(p));
+
+  if (customBannerUrl && !customBannerUrl.includes('placeholder')) {
+    const isValidCustom =
+      customBannerUrl.startsWith('http') ||
+      customBannerUrl.startsWith('/assets/') ||
+      customBannerUrl.endsWith('.png') ||
+      customBannerUrl.endsWith('.jpg') ||
+      customBannerUrl.endsWith('.jpeg') ||
+      customBannerUrl.endsWith('.webp');
+    if (isValidCustom) {
+      const resolvedCustom = resolvePublicAssetUrl(customBannerUrl);
+      const filtered = resolvedPool.filter(u => u !== resolvedCustom);
+      return [resolvedCustom, ...filtered].slice(0, 3);
+    }
+  }
+
+  return resolvedPool.slice(0, 3);
+};

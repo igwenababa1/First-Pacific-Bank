@@ -1,0 +1,1 @@
+sed -i 's/<style>/<style>\n    input, textarea, select { color: inherit; background-color: transparent; }\n    .dark input, .dark textarea, .dark select { color: #f8fafc; }\n    html { color-scheme: light dark; }\n/g' index.html

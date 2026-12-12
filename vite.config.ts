@@ -1,0 +1,161 @@
+
+import { defineConfig } from 'vite'
+import react from '@vitejs/plugin-react'
+import path from 'path'
+import fs from 'fs'
+import esbuild from 'esbuild'
+import { fileURLToPath } from 'url'
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
+// Prebundle massive icon library and animation packages to reduce module count and prevent OOM
+const lucideBundledPath = path.resolve(__dirname, 'node_modules/lucide-react/dist/esm/lucide-bundled.js');
+if (!fs.existsSync(lucideBundledPath)) {
+  try {
+    esbuild.buildSync({
+      entryPoints: [path.resolve(__dirname, 'node_modules/lucide-react/dist/esm/lucide-react.js')],
+      bundle: true,
+      format: 'esm',
+      outfile: lucideBundledPath,
+      external: ['react', 'react-dom']
+    });
+  } catch (e) {
+    console.error('Failed to prebundle lucide-react', e);
+  }
+}
+
+const motionReactBundledPath = path.resolve(__dirname, 'node_modules/motion/dist/es/motion-react-bundled.mjs');
+if (!fs.existsSync(motionReactBundledPath)) {
+  try {
+    esbuild.buildSync({
+      entryPoints: [path.resolve(__dirname, 'node_modules/motion/dist/es/react.mjs')],
+      bundle: true,
+      format: 'esm',
+      outfile: motionReactBundledPath,
+      external: ['react', 'react-dom']
+    });
+  } catch (e) {
+    console.error('Failed to prebundle motion/react', e);
+  }
+}
+
+// Real-Time Dotfile & Secret Checkmate Shield Plugin
+function dotfileCheckmatePlugin() {
+  return {
+    name: 'vite-plugin-dotfile-checkmate',
+    configureServer(server: any) {
+      server.middlewares.use((req: any, res: any, next: any) => {
+        try {
+          const rawUrl = req.url || '';
+          const decoded = decodeURIComponent(rawUrl.split('?')[0]);
+
+          // Whitelist Vite's internal development runtime and prebundled dependencies
+          if (
+            decoded.includes('/node_modules/.vite/') ||
+            decoded.includes('/node_modules/vite/') ||
+            decoded.startsWith('/.vite/') ||
+            decoded.startsWith('/@vite/') ||
+            decoded.includes('/.vite/') ||
+            rawUrl.includes('?import')
+          ) {
+            return next();
+          }
+
+          const isDotfile = /(?:^|\/)\.(?!vite)[^/]+/.test(decoded);
+          const isEnv = /(?:^|\/)\.env(?:\.|$)/i.test(decoded) || /(?:^|\/)env\.(?:local|prod|dev|secret|stage|json)/i.test(decoded);
+          const isSensitiveConfig = /\.(key|pem|crt|sql|db|sqlite|sh|cjs|lock|blueprint\.json|rules)$/i.test(decoded);
+
+          if (isDotfile || isEnv || isSensitiveConfig) {
+            res.statusCode = 403;
+            res.setHeader('Content-Type', 'application/json');
+            res.setHeader('X-Security-Checkmate', 'VITE-ARMOR-BLOCKED');
+            res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, max-age=0');
+            res.end(JSON.stringify({
+              status: 403,
+              code: 'SECURITY_CHECKMATE_TRIGGERED',
+              title: 'Access Forbidden: Sovereign Secret & Dotfile Armor Active',
+              message: 'Dotfile and environment configuration access is strictly blocked by real-time bank security checkmates.',
+              target: decoded
+            }));
+            return;
+          }
+        } catch (e) {
+          res.statusCode = 400;
+          res.end(JSON.stringify({ error: 'Invalid URI Sequence' }));
+          return;
+        }
+        next();
+      });
+    }
+  };
+}
+
+// https://vitejs.dev/config/
+export default defineConfig(({ command, mode, isSsrBuild }) => ({
+  plugins: [dotfileCheckmatePlugin()],
+  server: {
+    hmr: false,
+    fs: {
+      strict: true,
+      deny: [
+        '**/.env*',
+        '**/.git/**',
+        '**/.github/**',
+        '**/.npmrc',
+        '**/.aistudio/**',
+        '**/.vscode/**',
+        '**/.ssh/**',
+        '**/.bash*',
+        '**/.DS_Store',
+        '**/firebase-blueprint.json',
+        '**/firestore.rules',
+        '**/*.key',
+        '**/*.pem',
+        '**/*.sh',
+        '**/*.sql',
+        '**/*.cjs',
+        '**/server.ts'
+      ]
+    }
+  },
+  esbuild: {
+    jsx: 'automatic',
+  },
+  // Define specific env properties safely without overriding process.env object or global
+  resolve: { 
+    dedupe: ["react", "react-dom", "react-router", "react-router-dom", "motion", "framer-motion"],
+    alias: {
+      '@': path.resolve(__dirname, './'),
+      'lucide-react': lucideBundledPath,
+      'motion/react': motionReactBundledPath,
+      'react': path.resolve(__dirname, 'node_modules/react'),
+      'react-dom': path.resolve(__dirname, 'node_modules/react-dom'),
+      'react-router': path.resolve(__dirname, 'node_modules/react-router'),
+      'react-router-dom': path.resolve(__dirname, 'node_modules/react-router-dom'),
+    }
+  },
+  optimizeDeps: {
+    include: ["react", "react-dom", "react-router-dom", "motion/react", "lucide-react"],
+  },
+  build: {
+    outDir: 'dist',
+    minify: 'esbuild',
+    sourcemap: false,
+    reportCompressedSize: false,
+    chunkSizeWarningLimit: 5000,
+    emptyOutDir: !isSsrBuild, // Prevent clearing client build during SSR step
+    rollupOptions: isSsrBuild ? {
+      input: 'server.ts',
+      output: {
+        format: 'cjs',
+        entryFileNames: 'server.cjs',
+      }
+    } : {
+      maxParallelFileOps: 16,
+    }
+  },
+  ssr: {
+    target: 'node',
+  }
+}))

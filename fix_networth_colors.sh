@@ -1,0 +1,13 @@
+sed -i 's/border-slate-800\/80/border-slate-200 dark:border-slate-800\/80/g' components/Dashboard.tsx
+sed -i 's/bg-emerald-950\/80/bg-emerald-100 dark:bg-emerald-950\/80/g' components/Dashboard.tsx
+sed -i 's/text-emerald-400/text-emerald-600 dark:text-emerald-400/g' components/Dashboard.tsx
+sed -i 's/bg-emerald-400/bg-emerald-500 dark:bg-emerald-400/g' components/Dashboard.tsx
+sed -i 's/text-slate-400/text-slate-500 dark:text-slate-400/g' components/Dashboard.tsx
+sed -i 's/text-white/text-[#0F172A] dark:text-white/g' components/Dashboard.tsx
+sed -i 's/bg-slate-900\/90/bg-slate-100 dark:bg-slate-900\/90/g' components/Dashboard.tsx
+sed -i 's/border-slate-800/border-slate-200 dark:border-slate-800/g' components/Dashboard.tsx
+sed -i 's/text-slate-300/text-slate-600 dark:text-slate-300/g' components/Dashboard.tsx
+sed -i 's/bg-slate-800/bg-slate-200 dark:bg-slate-800/g' components/Dashboard.tsx
+sed -i 's/bg-emerald-950\/60/bg-emerald-50 dark:bg-emerald-950\/60/g' components/Dashboard.tsx
+sed -i 's/text-cyan-400/text-cyan-600 dark:text-cyan-400/g' components/Dashboard.tsx
+sed -i 's/bg-slate-900\/80/bg-slate-50 dark:bg-slate-900\/80/g' components/Dashboard.tsx

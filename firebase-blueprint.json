@@ -1,0 +1,197 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User profile data",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "maxLength": 254 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "workPhone": { "type": "string", "maxLength": 40 },
+        "address": { "type": "string", "maxLength": 320 },
+        "officeAddress": { "type": "string", "maxLength": 320 },
+        "position": { "type": "string", "maxLength": 120 },
+        "companyName": { "type": "string", "maxLength": 160 },
+        "citizenship": { "type": "string", "maxLength": 100 },
+        "dateOfBirth": { "type": "string", "maxLength": 32 },
+        "accountType": { "type": "string", "maxLength": 40 },
+        "profilePictureUrl": { "type": "string", "maxLength": 450000 },
+        "role": { "type": "string", "enum": ["user", "client", "admin", "super_admin"] },
+        "kycStatus": { "type": "string", "enum": ["unverified", "pending", "verified", "rejected"] },
+        "kycData": {
+          "type": "object",
+          "properties": {
+            "documentType": { "type": "string", "maxLength": 64 },
+            "documentNumber": { "type": "string", "maxLength": 64 },
+            "country": { "type": "string", "maxLength": 64 },
+            "submittedAt": { "type": "string", "format": "date-time" }
+          }
+        }
+      },
+      "required": ["name", "email"]
+    },
+    "Account": {
+      "title": "Account",
+      "description": "Customer ledger account details and current balance",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 80 },
+        "userId": { "type": "string", "maxLength": 80 },
+        "type": { "type": "string", "maxLength": 40 },
+        "nickname": { "type": "string", "maxLength": 100 },
+        "accountNumber": { "type": "string", "maxLength": 32 },
+        "fullAccountNumber": { "type": "string", "maxLength": 32 },
+        "routingNumber": { "type": "string", "maxLength": 20 },
+        "balance": { "type": "number" },
+        "availableBalance": { "type": "number" },
+        "currency": { "type": "string", "maxLength": 8 },
+        "features": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "status": { "type": "string", "enum": ["Active", "Suspended", "Restricted", "Frozen", "Closed", "Under Review", "Pending Verification"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "openedAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "type", "balance", "currency"]
+    },
+    "AccountBalance": {
+      "title": "AccountBalance",
+      "description": "Aggregated user account balance state and last ledger mutation snapshot",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 80 },
+        "email": { "type": "string", "format": "email", "maxLength": 254 },
+        "totalBalance": { "type": "number" },
+        "availableBalance": { "type": "number" },
+        "currency": { "type": "string", "maxLength": 8 },
+        "accountCount": { "type": "number" },
+        "lastOperation": { "type": "string", "enum": ["deposit", "withdraw", "transfer", "init"] },
+        "lastTransactionId": { "type": "string", "maxLength": 80 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "email", "totalBalance", "currency", "updatedAt"]
+    },
+    "Transaction": {
+      "title": "Transaction",
+      "description": "Financial transaction entry",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 80 },
+        "userId": { "type": "string", "maxLength": 80 },
+        "accountId": { "type": "string", "maxLength": 80 },
+        "sendAmount": { "type": "number" },
+        "receiveAmount": { "type": "number" },
+        "receiveCurrency": { "type": "string", "maxLength": 8 },
+        "fee": { "type": "number" },
+        "exchangeRate": { "type": "number" },
+        "description": { "type": "string", "maxLength": 240 },
+        "status": { "type": "string", "maxLength": 40 },
+        "type": { "type": "string", "enum": ["credit", "debit"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "accountId", "sendAmount", "status", "type", "createdAt"]
+    },
+    "TransactionLog": {
+      "title": "TransactionLog",
+      "description": "Immutable chronological balance ledger log for deposits, withdrawals, and transfers",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 80 },
+        "userId": { "type": "string", "maxLength": 80 },
+        "userEmail": { "type": "string", "format": "email", "maxLength": 254 },
+        "accountId": { "type": "string", "maxLength": 80 },
+        "operation": { "type": "string", "enum": ["deposit", "withdraw", "transfer"] },
+        "type": { "type": "string", "enum": ["credit", "debit"] },
+        "amount": { "type": "number" },
+        "currency": { "type": "string", "maxLength": 8 },
+        "balanceBefore": { "type": "number" },
+        "balanceAfter": { "type": "number" },
+        "description": { "type": "string", "maxLength": 240 },
+        "channel": { "type": "string", "maxLength": 60 },
+        "counterparty": { "type": "string", "maxLength": 120 },
+        "status": { "type": "string", "enum": ["pending", "completed", "failed"] },
+        "referenceNumber": { "type": "string", "maxLength": 64 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "accountId", "operation", "type", "amount", "balanceBefore", "balanceAfter", "status", "createdAt"]
+    },
+    "Recipient": {
+      "title": "Recipient",
+      "description": "Saved payees and recipients information",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "fullName": { "type": "string" },
+        "nickname": { "type": "string" },
+        "bankName": { "type": "string" },
+        "accountNumber": { "type": "string" },
+        "email": { "type": "string", "format": "email" }
+      },
+      "required": ["id", "fullName", "bankName", "accountNumber"]
+    },
+    "LoanApplication": {
+      "title": "LoanApplication",
+      "description": "Loan credit requests details",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "amount": { "type": "number" },
+        "term": { "type": "number" },
+        "status": { "type": "string" },
+        "submittedDate": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "amount", "term", "status", "submittedDate"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Regulatory activity and user action audit log",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "userEmail": { "type": "string", "format": "email" },
+        "adminId": { "type": "string" },
+        "action": { "type": "string" },
+        "details": { "type": "object" },
+        "timestamp": { "type": "string", "format": "date-time" }
+      },
+      "required": ["action", "timestamp"]
+    }
+  },
+  "firestore": {
+    "users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User profiles"
+    },
+    "accounts/{userId}": {
+      "schema": { "$ref": "#/entities/Account" },
+      "description": "User ledger accounts"
+    },
+    "account_balances/{userId}": {
+      "schema": { "$ref": "#/entities/AccountBalance" },
+      "description": "Current aggregated account balances per user"
+    },
+    "transactions/{transactionId}": {
+      "schema": { "$ref": "#/entities/Transaction" },
+      "description": "User transactions"
+    },
+    "transaction_logs/{logId}": {
+      "schema": { "$ref": "#/entities/TransactionLog" },
+      "description": "Chronological balance mutation logs for deposits, withdrawals, and transfers"
+    },
+    "recipients/{recipientId}": {
+      "schema": { "$ref": "#/entities/Recipient" },
+      "description": "Beneficiary payees"
+    },
+    "loan_applications/{applicationId}": {
+      "schema": { "$ref": "#/entities/LoanApplication" },
+      "description": "Loan and credit applications"
+    },
+    "audit_logs/{logId}": {
+      "schema": { "$ref": "#/entities/AuditLog" },
+      "description": "Regulatory activity and audit logs"
+    }
+  }
+}

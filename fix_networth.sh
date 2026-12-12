@@ -1,0 +1,4 @@
+sed -i 's/text-white p-5 sm:p-7 lg:p-9 font-sans min-h-\[500px\] md:min-h-\[520px\] xl:min-h-\[560px\] rounded-3xl md:rounded-\[2.5rem\] bg-gradient-to-b from-\[#0a101d\] via-\[#070b14\] to-\[#04060a\] border/p-5 sm:p-7 lg:p-9 font-sans min-h-\[500px\] md:min-h-\[520px\] xl:min-h-\[560px\] rounded-3xl md:rounded-\[2.5rem\] bg-white dark:bg-slate-900 border/g' components/Dashboard.tsx
+sed -i 's/border-slate-800\/80 shadow-2xl shadow-black\/80/border-slate-200 dark:border-white\/10 shadow-lg/g' components/Dashboard.tsx
+sed -i 's/<div className="absolute top-0 right-0 w-96 h-96 bg-emerald-500\/10 rounded-full blur-3xl pointer-events-none" \/>//g' components/Dashboard.tsx
+sed -i 's/<div className="absolute bottom-0 left-1\/3 w-80 h-80 bg-cyan-500\/5 rounded-full blur-3xl pointer-events-none" \/>//g' components/Dashboard.tsx
