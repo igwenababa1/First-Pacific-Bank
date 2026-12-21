@@ -1,0 +1,11 @@
+# OWASP ZAP Baseline Rules Policy for First Pacific Bank Web App
+# Format: <rule-id>\t<IGNORE|INFO|WARN|FAIL>\t<note>
+10021	FAIL	X-Content-Type-Options Header Missing
+10035	WARN	Strict-Transport-Security Header Not Set
+10098	WARN	Cross-Domain Misconfiguration
+10104	WARN	User Agent Fuzzer
+10027	INFO	Information Disclosure - Suspicious Comments
+10096	WARN	Timestamp Disclosure - Unix
+90022	FAIL	Application Error Disclosure
+40012	FAIL	Cross Site Scripting (Reflected)
+40018	FAIL	SQL Injection

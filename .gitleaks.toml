@@ -1,0 +1,33 @@
+title = "First Pacific Bank — Gitleaks Secret Detection Ruleset"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Exclude build outputs, static media assets, and detector rule files"
+paths = [
+  '''node_modules/.*''',
+  '''dist/.*''',
+  '''android/.*''',
+  '''public/assets/.*''',
+  '''package-lock\.json''',
+  '''bun\.lock''',
+  '''firebase-applet-config\.json''',
+  '''scripts/gitleaks-scan\.mjs''',
+  '''services/productionToolkitService\.ts'''
+]
+
+[[rules]]
+id = "fpb-stripe-secret-key"
+description = "Stripe Live or Test Secret Key"
+regex = '''\b(?:sk|rk)_(?:live|test)_[0-9a-zA-Z]{16,}\b'''
+
+[[rules]]
+id = "fpb-paypal-secret"
+description = "PayPal Live Client Secret Assignment"
+regex = '''PAYPAL_CLIENT_SECRET\s*=\s*["']?[A-Za-z0-9_-]{20,}'''
+
+[[rules]]
+id = "fpb-sentry-dsn"
+description = "Hardcoded Sentry Ingestion DSN Secret"
+regex = '''https://[0-9a-f]{24,}@[a-z0-9.-]*ingest\.[a-z0-9.-]*sentry\.io/\d+'''

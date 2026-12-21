@@ -1,0 +1,21 @@
+<svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <style>
+    .fpb-bg { fill: #080E1A; stroke: #D4AF37; }
+    .fpb-crest-left { fill: #38BDF8; fill-opacity: 0.78; }
+    .fpb-crest-right { fill: #F8FAFC; }
+    .fpb-bar { stroke: #D4AF37; }
+    .fpb-pip { fill: #38BDF8; stroke: #080E1A; }
+    @media (prefers-color-scheme: light) {
+      .fpb-bg { fill: #FFFFFF; stroke: #0F172A; }
+      .fpb-crest-left { fill: #1D4ED8; fill-opacity: 0.85; }
+      .fpb-crest-right { fill: #0F172A; }
+      .fpb-bar { stroke: #B45309; }
+      .fpb-pip { fill: #2563EB; stroke: #FFFFFF; }
+    }
+  </style>
+  <rect x="4" y="4" width="92" height="92" rx="24" class="fpb-bg" stroke-width="4.5" />
+  <path d="M18 74L42 26L64 74H18Z" class="fpb-crest-left" />
+  <path d="M40 74L64 26L86 74H40Z" class="fpb-crest-right" />
+  <path d="M18 82H82" class="fpb-bar" stroke-width="5" stroke-linecap="round" />
+  <circle cx="80" cy="20" r="6" class="fpb-pip" stroke-width="2.5" />
+</svg>
