@@ -1,0 +1,923 @@
+/* ============================================================================
+ * FIRST PACIFIC BANK — ADMIN DASHBOARD DUAL-MODE THEME (LIGHT & DARK)
+ * ----------------------------------------------------------------------------
+ * LIGHT MODE (html:not(.dark)) — Exact "Open an Account" palette:
+ *   Canvas #F3F4F6 | Cards/Header/Sidebar #FFFFFF | Subtle #F9FAFB
+ *   Borders #E5E7EB / #D1D5DB / #9CA3AF
+ *   Text #111827 / #374151 / #4B5563 / #6B7280
+ *   Navy #012169 | Crimson #C41230/#B91C1C | Green #15803D | Amber #92400E
+ *
+ * DARK MODE (html.dark) — Crisp Executive Navy-Slate palette:
+ *   Canvas #0B1120 | Cards/Header/Sidebar #111827 | Subtle #162033 | Hover #1E293B
+ *   Borders #1F2937 / #334155 / #475569
+ *   Text #F9FAFB / #E5E7EB / #CBD5E1 / #94A3B8
+ *   Accent Blue #2563EB (hover #1D4ED8) | Link #93C5FD
+ *   Crimson #FCA5A5 | Green #4ADE80 | Amber #FCD34D
+ *
+ * Strictly scoped to [data-admin-classic-theme="true"].
+ * Preserves [data-keep-dark="true"] (3D metal card previews).
+ * ============================================================================ */
+
+[data-admin-classic-theme="true"] {
+  --adm-canvas: #F3F4F6;
+  --adm-card: #FFFFFF;
+  --adm-subtle: #F9FAFB;
+  --adm-panel: #F3F4F6;
+  --adm-elevated: #E5E7EB;
+  --adm-border-subtle: #E5E7EB;
+  --adm-border-default: #D1D5DB;
+  --adm-border-strong: #9CA3AF;
+  --adm-text-primary: #111827;
+  --adm-text-secondary: #374151;
+  --adm-text-muted: #4B5563;
+  --adm-text-subtle: #6B7280;
+  --adm-cta-bg: #012169;
+  --adm-cta-hover: #00184d;
+  --adm-cta-border: #012169;
+  --adm-focus-ring: rgba(1, 33, 105, 0.18);
+  --adm-backdrop: rgba(17, 24, 39, 0.48);
+  --adm-navy-bar-bg: #012169;
+  --adm-navy-bar-border: #00184d;
+
+  --adm-success-bg: #F0FDF4;
+  --adm-success-border: #BBF7D0;
+  --adm-success-text: #15803D;
+  --adm-success-btn: #15803D;
+  --adm-success-btn-hover: #166534;
+
+  --adm-danger-bg: #FEF2F2;
+  --adm-danger-border: #FECACA;
+  --adm-danger-text: #B91C1C;
+  --adm-danger-btn: #B91C1C;
+  --adm-danger-btn-hover: #991B1B;
+
+  --adm-warning-bg: #FFFBEB;
+  --adm-warning-border: #FDE68A;
+  --adm-warning-text: #92400E;
+  --adm-warning-btn: #B45309;
+  --adm-warning-btn-hover: #92400E;
+
+  --adm-info-bg: #EFF6FF;
+  --adm-info-border: #BFDBFE;
+  --adm-info-text: #012169;
+
+  --adm-scroll-track: #F3F4F6;
+  --adm-scroll-thumb: #D1D5DB;
+  --adm-scroll-thumb-hover: #9CA3AF;
+
+  background-color: var(--adm-canvas) !important;
+  color: var(--adm-text-primary) !important;
+  color-scheme: light;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+html.dark [data-admin-classic-theme="true"] {
+  --adm-canvas: #0B1120;
+  --adm-card: #111827;
+  --adm-subtle: #162033;
+  --adm-panel: #1E293B;
+  --adm-elevated: #283548;
+  --adm-border-subtle: #1F2937;
+  --adm-border-default: #334155;
+  --adm-border-strong: #475569;
+  --adm-text-primary: #F9FAFB;
+  --adm-text-secondary: #E5E7EB;
+  --adm-text-muted: #CBD5E1;
+  --adm-text-subtle: #94A3B8;
+  --adm-cta-bg: #2563EB;
+  --adm-cta-hover: #1D4ED8;
+  --adm-cta-border: #3B82F6;
+  --adm-focus-ring: rgba(96, 165, 250, 0.35);
+  --adm-backdrop: rgba(2, 6, 23, 0.72);
+  --adm-navy-bar-bg: #071330;
+  --adm-navy-bar-border: #1E293B;
+
+  --adm-success-bg: rgba(22, 163, 74, 0.16);
+  --adm-success-border: rgba(74, 222, 128, 0.35);
+  --adm-success-text: #4ADE80;
+  --adm-success-btn: #16A34A;
+  --adm-success-btn-hover: #15803D;
+
+  --adm-danger-bg: rgba(220, 38, 38, 0.16);
+  --adm-danger-border: rgba(248, 113, 113, 0.35);
+  --adm-danger-text: #FCA5A5;
+  --adm-danger-btn: #DC2626;
+  --adm-danger-btn-hover: #B91C1C;
+
+  --adm-warning-bg: rgba(217, 119, 6, 0.16);
+  --adm-warning-border: rgba(251, 191, 36, 0.38);
+  --adm-warning-text: #FCD34D;
+  --adm-warning-btn: #D97706;
+  --adm-warning-btn-hover: #B45309;
+
+  --adm-info-bg: rgba(37, 99, 235, 0.18);
+  --adm-info-border: rgba(96, 165, 250, 0.35);
+  --adm-info-text: #93C5FD;
+
+  --adm-scroll-track: #0B1120;
+  --adm-scroll-thumb: #334155;
+  --adm-scroll-thumb-hover: #475569;
+
+  color-scheme: dark;
+}
+
+/* ---------- 1. Primary Canvas, Card & Panel Surfaces ---------- */
+html:not(.dark) [data-admin-classic-theme="true"] :is(
+  .bg-slate-950, [class~="bg-slate-950/95"], [class~="bg-slate-950/90"], [class~="bg-slate-950/85"],
+  [class~="bg-slate-950/80"], [class~="bg-slate-950/75"], [class~="bg-slate-950/70"], [class~="bg-slate-950/60"],
+  [class~="bg-slate-950/50"], [class~="bg-slate-950/40"],
+  .bg-slate-900, [class~="bg-slate-900/95"], [class~="bg-slate-900/90"], [class~="bg-slate-900/85"],
+  [class~="bg-slate-900/80"], [class~="bg-slate-900/70"], [class~="bg-slate-900/60"], [class~="bg-slate-900/50"], [class~="bg-slate-900/40"],
+  .bg-zinc-950, .bg-zinc-900, [class~="bg-zinc-900/90"], .bg-zinc-800,
+  .bg-neutral-950, .bg-neutral-900, .bg-gray-950, .bg-gray-900,
+  .bg-\[\#0F141E\], .bg-\[\#0f141d\], .bg-\[\#0D131F\], .bg-\[\#0B111D\],
+  .bg-\[\#090D16\], .bg-\[\#090E18\], .bg-\[\#0e1116\],
+  .bg-\[\#080d17\], .bg-\[\#080d16\], .bg-\[\#070b14\], .bg-\[\#070b12\],
+  .bg-\[\#05090f\], .bg-\[\#060913\], .bg-\[\#060A12\], .bg-\[\#0b1120\],
+  .bg-\[\#0a0f1d\], .bg-\[\#0c121e\], .bg-\[\#0F172A\], .bg-\[\#0f172a\],
+  .bg-\[\#111827\], .bg-\[\#141417\], .bg-\[\#121215\], .bg-\[\#18181b\], .bg-white
+):not(.fixed.inset-0):not([data-keep-dark="true"]):not([data-keep-dark="true"] *):not([data-admin-navy-bar="true"]) {
+  background-color: var(--adm-card) !important;
+  color: var(--adm-text-primary);
+}
+
+html.dark [data-admin-classic-theme="true"] :is(
+  .bg-white, .bg-slate-950, .bg-slate-900,
+  .dark\:bg-slate-950, [class~="dark:bg-slate-950/90"], [class~="dark:bg-slate-950/80"], [class~="dark:bg-slate-950/70"], [class~="dark:bg-slate-950/60"], [class~="dark:bg-slate-950/50"],
+  .dark\:bg-slate-900, [class~="dark:bg-slate-900/95"], [class~="dark:bg-slate-900/90"], [class~="dark:bg-slate-900/85"], [class~="dark:bg-slate-900/80"], [class~="dark:bg-slate-900/70"], [class~="dark:bg-slate-900/60"], [class~="dark:bg-slate-900/50"],
+  .bg-zinc-950, .bg-zinc-900, .dark\:bg-zinc-950, .dark\:bg-zinc-900,
+  .bg-\[\#0F141E\], .bg-\[\#0f141d\], .bg-\[\#0D131F\], .bg-\[\#0B111D\],
+  .bg-\[\#090D16\], .bg-\[\#090E18\], .bg-\[\#0e1116\],
+  .bg-\[\#080d17\], .bg-\[\#080d16\], .bg-\[\#070b14\], .bg-\[\#070b12\],
+  .bg-\[\#05090f\], .bg-\[\#060913\], .bg-\[\#060A12\],
+  .bg-\[\#0a0f1d\], .bg-\[\#0c121e\],
+  .bg-\[\#141417\], .bg-\[\#121215\], .bg-\[\#18181b\]
+):not(.fixed.inset-0):not(.dark\:bg-\[\#0B1120\]):not(.dark\:bg-\[\#0F172A\]):not(.dark\:bg-\[\#1E293B\]):not([data-keep-dark="true"]):not([data-keep-dark="true"] *):not([data-admin-navy-bar="true"]) {
+  background-color: var(--adm-card) !important;
+  color: var(--adm-text-primary);
+}
+
+/* Soft subtle wells */
+[data-admin-classic-theme="true"] :is(
+  .bg-slate-50, [class*="bg-slate-50/"], .bg-gray-50, .bg-zinc-50
+):not([data-keep-dark="true"]):not([data-keep-dark="true"] *) {
+  background-color: var(--adm-subtle) !important;
+  color: var(--adm-text-primary);
+}
+
+/* Secondary panels, tabs & light/dark neutral fills */
+[data-admin-classic-theme="true"] :is(
+  .bg-slate-100, [class*="bg-slate-100/"], .bg-slate-800, [class*="bg-slate-800/"],
+  .dark\:bg-slate-800, [class*="dark:bg-slate-800/"], .bg-gray-100, .bg-zinc-100,
+  .bg-black\/5, .bg-black\/10, .bg-black\/20, .bg-black\/30, .bg-black\/40, .bg-black\/45
+):not(.fixed.inset-0):not([data-keep-dark="true"]):not([data-keep-dark="true"] *):not([data-admin-navy-bar="true"]) {
+  background-color: var(--adm-panel) !important;
+  color: var(--adm-text-primary);
+}
+
+[data-admin-classic-theme="true"] :is(
+  .bg-slate-200, .bg-slate-700, .bg-slate-600, .dark\:bg-slate-700, .dark\:bg-slate-600,
+  .bg-slate-500\/15, .bg-slate-500\/10
+):not(.rounded-full.h-1\.5):not(.rounded-full.h-2):not(.rounded-full.h-2\.5):not([data-keep-dark="true"]):not([data-keep-dark="true"] *) {
+  background-color: var(--adm-elevated) !important;
+  color: var(--adm-text-secondary);
+}
+
+/* Primary action buttons */
+[data-admin-classic-theme="true"] button:is(
+  .bg-slate-900, .bg-slate-950, .bg-zinc-900, .bg-zinc-950, .bg-\[\#012169\],
+  .bg-emerald-600, .bg-emerald-700, .bg-blue-600, .bg-blue-700,
+  .bg-indigo-600, .bg-indigo-700, .bg-indigo-500, .bg-cyan-600, .bg-cyan-500,
+  .bg-purple-600, .bg-violet-600, .bg-sky-600, .bg-teal-600
+):not([data-keep-dark="true"]),
+[data-admin-classic-theme="true"] a:is(.bg-slate-900, .bg-slate-950, .bg-zinc-900, .bg-zinc-950, .bg-\[\#012169\]):not([data-keep-dark="true"]) {
+  background-color: var(--adm-cta-bg) !important;
+  color: #FFFFFF !important;
+  border-color: var(--adm-cta-border) !important;
+}
+
+[data-admin-classic-theme="true"] button:is(
+  .bg-slate-900, .bg-slate-950, .bg-zinc-900, .bg-zinc-950, .bg-\[\#012169\],
+  .bg-emerald-600, .bg-emerald-700, .bg-blue-600, .bg-blue-700,
+  .bg-indigo-600, .bg-indigo-700, .bg-indigo-500, .bg-cyan-600, .bg-cyan-500,
+  .bg-purple-600, .bg-violet-600, .bg-sky-600, .bg-teal-600
+):hover:not([data-keep-dark="true"]),
+[data-admin-classic-theme="true"] a:is(.bg-slate-900, .bg-slate-950, .bg-zinc-900, .bg-zinc-950, .bg-\[\#012169\]):hover:not([data-keep-dark="true"]) {
+  background-color: var(--adm-cta-hover) !important;
+}
+
+/* Modal & drawer backdrops */
+[data-admin-classic-theme="true"] .fixed.inset-0:is(
+  [class*="bg-slate-950/"], [class*="bg-slate-900/"], [class*="bg-black/"], [class*="bg-zinc-950/"],
+  .bg-slate-950, .bg-black
+):not([data-keep-dark="true"]) {
+  background-color: var(--adm-backdrop) !important;
+}
+
+/* Hover states on classic neutral controls */
+[data-admin-classic-theme="true"] :is(
+  .hover\:bg-slate-800:hover, .hover\:bg-slate-700:hover, .hover\:bg-slate-200:hover, .hover\:bg-slate-100:hover,
+  .hover\:bg-slate-800\/70:hover, .hover\:bg-slate-800\/80:hover, .hover\:bg-slate-800\/60:hover,
+  .hover\:bg-slate-50:hover, .hover\:bg-white\/5:hover, .hover\:bg-white\/10:hover,
+  .dark\:hover\:bg-slate-800:hover, .dark\:hover\:bg-slate-700:hover, .dark\:hover\:bg-slate-800\/70:hover,
+  .dark\:hover\:bg-slate-800\/80:hover, .dark\:hover\:bg-white\/10:hover, .dark\:hover\:bg-white\/5:hover
+):not([data-keep-dark="true"]):not([data-admin-navy-bar="true"]) {
+  background-color: var(--adm-elevated) !important;
+}
+
+/* ---------- 2. Flatten Heavy Gradients ---------- */
+[data-admin-classic-theme="true"] [class*="bg-gradient-to-"]:is(
+  [class*="from-slate-"], [class*="from-zinc-"], [class*="from-neutral-"], [class*="from-gray-"],
+  [class*="from-[#0"], [class*="from-[#1"], [class*="from-emerald-9"], [class*="from-amber-9"],
+  [class*="from-cyan-9"], [class*="from-blue-9"], [class*="from-indigo-9"], [class*="from-purple-9"],
+  [class*="from-rose-9"], [class*="from-red-9"]
+):not([data-keep-dark="true"]):not([data-keep-dark="true"] *):not([data-admin-navy-bar="true"]) {
+  background-image: none !important;
+  background-color: var(--adm-card) !important;
+  color: var(--adm-text-primary) !important;
+}
+
+[data-admin-classic-theme="true"] [class*="bg-gradient-to-"]:is(
+  [class*="from-emerald-500/"], [class*="from-cyan-500/"], [class*="from-blue-500/"],
+  [class*="from-indigo-500/"], [class*="from-purple-500/"], [class*="from-amber-500/"],
+  [class*="from-rose-500/"], [class*="from-sky-500/"]
+):not([data-keep-dark="true"]):not([data-keep-dark="true"] *) {
+  background-image: none !important;
+  background-color: var(--adm-subtle) !important;
+  color: var(--adm-text-primary) !important;
+}
+
+/* ---------- 3. Hairline Neutral Borders & Dividers ---------- */
+[data-admin-classic-theme="true"] :is(
+  .border-slate-900, .border-slate-800, .border-slate-800\/80, .border-slate-800\/60, .border-slate-700,
+  .border-slate-700\/80, .border-slate-700\/60, .border-slate-600, .border-slate-200, .border-slate-100,
+  .border-zinc-800, .border-zinc-700, .border-zinc-200,
+  [class*="border-white/"], [class*="border-slate-900/"],
+  .dark\:border-slate-800, .dark\:border-slate-700, .dark\:border-slate-600, .dark\:border-slate-900,
+  .dark\:border-zinc-800, .dark\:border-zinc-700, [class*="dark:border-white/"]
+):not([data-keep-dark="true"]):not([data-keep-dark="true"] *):not([data-admin-navy-bar="true"]) {
+  border-color: var(--adm-border-subtle) !important;
+}
+
+[data-admin-classic-theme="true"] :is(.border-slate-300, .border-slate-400, .border-gray-300):not([data-keep-dark="true"]):not([data-keep-dark="true"] *) {
+  border-color: var(--adm-border-default) !important;
+}
+
+[data-admin-classic-theme="true"] :is(
+  .divide-slate-800, .divide-slate-700, .divide-slate-200, .divide-slate-100, [class*="divide-white/"],
+  .dark\:divide-slate-800, .dark\:divide-slate-700
+):not([data-keep-dark="true"]) > :not([hidden]) ~ :not([hidden]) {
+  border-color: var(--adm-border-subtle) !important;
+}
+
+/* ---------- 4. Inputs, Selects & Textareas ---------- */
+[data-admin-classic-theme="true"] input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not([data-keep-dark="true"]):not([data-keep-dark="true"] *),
+[data-admin-classic-theme="true"] select:not([data-keep-dark="true"]):not([data-keep-dark="true"] *),
+[data-admin-classic-theme="true"] textarea:not([data-keep-dark="true"]):not([data-keep-dark="true"] *) {
+  background-color: var(--adm-card) !important;
+  color: var(--adm-text-primary) !important;
+  border-color: var(--adm-border-strong) !important;
+}
+
+[data-admin-classic-theme="true"] input::placeholder,
+[data-admin-classic-theme="true"] textarea::placeholder {
+  color: var(--adm-text-subtle) !important;
+}
+
+[data-admin-classic-theme="true"] input:not([type="checkbox"]):not([type="radio"]):focus,
+[data-admin-classic-theme="true"] select:focus,
+[data-admin-classic-theme="true"] textarea:focus {
+  border-color: var(--adm-cta-bg) !important;
+  outline-color: var(--adm-cta-bg) !important;
+  box-shadow: 0 0 0 2px var(--adm-focus-ring) !important;
+}
+
+[data-admin-classic-theme="true"] input[type="checkbox"],
+[data-admin-classic-theme="true"] input[type="radio"] {
+  accent-color: var(--adm-cta-bg) !important;
+}
+
+/* ---------- 5. Tables with Tabular Numerals ---------- */
+[data-admin-classic-theme="true"] table {
+  font-variant-numeric: tabular-nums;
+}
+
+[data-admin-classic-theme="true"] table thead,
+[data-admin-classic-theme="true"] table thead tr,
+[data-admin-classic-theme="true"] table th {
+  background-color: var(--adm-panel) !important;
+  color: var(--adm-text-secondary) !important;
+  border-color: var(--adm-border-default) !important;
+}
+
+[data-admin-classic-theme="true"] table tbody tr:hover {
+  background-color: var(--adm-subtle) !important;
+}
+
+[data-admin-classic-theme="true"] table td,
+[data-admin-classic-theme="true"] table tr {
+  border-color: var(--adm-border-subtle) !important;
+}
+
+/* ---------- 6. Sharp Text Contrast (Both Modes) ---------- */
+[data-admin-classic-theme="true"] :is(
+  .text-slate-950, .text-slate-900, .text-zinc-950, .text-zinc-900, .text-gray-900,
+  .dark\:text-white, .dark\:text-slate-50, .dark\:text-slate-100, .dark\:text-slate-200, .dark\:text-zinc-100, .dark\:text-zinc-200
+):not([data-keep-dark="true"]):not([data-keep-dark="true"] *):not([data-admin-navy-bar="true"]):not([data-admin-navy-bar="true"] *):not(button.bg-\[\#012169\]):not(button.bg-emerald-600):not(button.bg-emerald-500):not(button.bg-rose-600):not(button.bg-rose-500):not(button.bg-red-600):not(button.bg-red-500):not(button.bg-blue-600):not(button.bg-indigo-600):not(button.bg-cyan-600):not(button.bg-amber-600):not(button.bg-amber-500):not(button.bg-slate-900):not(button.bg-slate-950) {
+  color: var(--adm-text-primary) !important;
+}
+
+[data-admin-classic-theme="true"] :is(
+  .text-slate-800, .text-slate-700, .text-zinc-800, .text-zinc-700, .text-gray-700,
+  .dark\:text-slate-300, .dark\:text-zinc-300
+):not([data-keep-dark="true"]):not([data-keep-dark="true"] *):not([data-admin-navy-bar="true"]):not([data-admin-navy-bar="true"] *) {
+  color: var(--adm-text-secondary) !important;
+}
+
+[data-admin-classic-theme="true"] :is(
+  .text-slate-600, .text-slate-500, .text-zinc-600, .text-zinc-500, .text-gray-600, .text-gray-500,
+  .dark\:text-slate-400, .dark\:text-slate-500, .dark\:text-zinc-400
+):not([data-keep-dark="true"]):not([data-keep-dark="true"] *):not([data-admin-navy-bar="true"]):not([data-admin-navy-bar="true"] *) {
+  color: var(--adm-text-muted) !important;
+}
+
+[data-admin-classic-theme="true"] :is(
+  .text-slate-400, .text-slate-300, .text-zinc-400, .text-gray-400
+):not([data-keep-dark="true"]):not([data-keep-dark="true"] *):not([data-admin-navy-bar="true"]):not([data-admin-navy-bar="true"] *):not(.bg-\[\#012169\] *):not(.bg-emerald-600 *):not(.bg-rose-600 *):not(.bg-red-600 *):not(.bg-indigo-600 *):not(.bg-blue-600 *):not(.bg-cyan-600 *):not(.bg-slate-900 *) {
+  color: var(--adm-text-subtle) !important;
+}
+
+html:not(.dark) [data-admin-classic-theme="true"] :is(h1, h2, h3, h4, h5, p, span, div, label, td, th, strong, code, a, li).text-white:not([data-keep-dark="true"]):not([data-keep-dark="true"] *):not([data-admin-navy-bar="true"]):not([data-admin-navy-bar="true"] *):not(button):not(button *):not(.bg-\[\#012169\]):not(.bg-\[\#012169\] *):not(.bg-\[\#C41230\]):not(.bg-\[\#C41230\] *):not(.bg-\[\#15803D\]):not(.bg-\[\#15803D\] *):not(.bg-\[\#B91C1C\]):not(.bg-\[\#B91C1C\] *):not(.bg-emerald-600):not(.bg-emerald-600 *):not(.bg-emerald-500):not(.bg-emerald-500 *):not(.bg-emerald-700):not(.bg-emerald-700 *):not(.bg-rose-600):not(.bg-rose-600 *):not(.bg-rose-500):not(.bg-rose-500 *):not(.bg-rose-700):not(.bg-rose-700 *):not(.bg-red-600):not(.bg-red-600 *):not(.bg-red-500):not(.bg-red-500 *):not(.bg-blue-600):not(.bg-blue-600 *):not(.bg-indigo-600):not(.bg-indigo-600 *):not(.bg-indigo-500):not(.bg-indigo-500 *):not(.bg-cyan-600):not(.bg-cyan-600 *):not(.bg-cyan-500):not(.bg-cyan-500 *):not(.bg-amber-600):not(.bg-amber-600 *):not(.bg-amber-500):not(.bg-amber-500 *):not(.bg-slate-900):not(.bg-slate-900 *):not(.bg-slate-950):not(.bg-slate-950 *):not(.bg-black):not(.bg-black *) {
+  color: #111827 !important;
+}
+
+/* ---------- 7. Solid Semantic Buttons ---------- */
+[data-admin-classic-theme="true"] button.bg-emerald-500:not([data-keep-dark="true"]) {
+  background-color: var(--adm-success-btn) !important;
+  color: #FFFFFF !important;
+  border-color: var(--adm-success-btn) !important;
+}
+[data-admin-classic-theme="true"] button.bg-emerald-500:hover:not([data-keep-dark="true"]) {
+  background-color: var(--adm-success-btn-hover) !important;
+}
+
+[data-admin-classic-theme="true"] button:is(
+  .bg-rose-600, .bg-rose-700, .bg-rose-500, .bg-red-600, .bg-red-700, .bg-red-500,
+  .bg-\[\#C41230\], .bg-\[\#B91C1C\]
+):not([data-keep-dark="true"]) {
+  background-color: var(--adm-danger-btn) !important;
+  color: #FFFFFF !important;
+  border-color: var(--adm-danger-btn) !important;
+}
+[data-admin-classic-theme="true"] button:is(
+  .bg-rose-600, .bg-rose-700, .bg-rose-500, .bg-red-600, .bg-red-700, .bg-red-500,
+  .bg-\[\#C41230\], .bg-\[\#B91C1C\]
+):hover:not([data-keep-dark="true"]) {
+  background-color: var(--adm-danger-btn-hover) !important;
+}
+
+[data-admin-classic-theme="true"] button:is(.bg-amber-600, .bg-amber-500):not([data-keep-dark="true"]) {
+  background-color: var(--adm-warning-btn) !important;
+  color: #FFFFFF !important;
+  border-color: var(--adm-warning-btn) !important;
+}
+[data-admin-classic-theme="true"] button:is(.bg-amber-600, .bg-amber-500):hover:not([data-keep-dark="true"]) {
+  background-color: var(--adm-warning-btn-hover) !important;
+}
+
+[data-admin-classic-theme="true"] div.bg-amber-500.rounded-2xl:not([data-keep-dark="true"]) {
+  background-color: var(--adm-warning-bg) !important;
+  border-color: var(--adm-warning-border) !important;
+  color: var(--adm-warning-text) !important;
+}
+
+[data-admin-classic-theme="true"] button:is(
+  .bg-\[\#012169\], .bg-\[\#C41230\], .bg-\[\#15803D\], .bg-\[\#B91C1C\],
+  .bg-slate-900, .bg-slate-950, .bg-emerald-600, .bg-emerald-700, .bg-emerald-500,
+  .bg-rose-600, .bg-rose-700, .bg-rose-500, .bg-red-600, .bg-red-700, .bg-red-500,
+  .bg-blue-600, .bg-indigo-600, .bg-indigo-500, .bg-cyan-600, .bg-cyan-500,
+  .bg-amber-600, .bg-amber-500, .bg-purple-600, .bg-teal-600
+) :is(span, svg, p, strong) {
+  color: #FFFFFF !important;
+}
+
+/* ---------- 8. Tinted Semantic Badges, Pills & Alert Strips ---------- */
+[data-admin-classic-theme="true"] :is(
+  .bg-emerald-500\/10, .bg-emerald-500\/15, .bg-emerald-500\/20, .bg-emerald-500\/25,
+  .bg-emerald-950, .bg-emerald-950\/40, .bg-emerald-950\/50, .bg-emerald-950\/90, .bg-emerald-50
+):not([data-keep-dark="true"]) {
+  background-color: var(--adm-success-bg) !important;
+  border-color: var(--adm-success-border) !important;
+}
+[data-admin-classic-theme="true"] :is(
+  .text-emerald-300, .text-emerald-400, .text-emerald-500, .text-emerald-600, .text-emerald-700,
+  .dark\:text-emerald-300, .dark\:text-emerald-400
+):not(button.bg-emerald-600):not(button.bg-emerald-500):not([data-keep-dark="true"]):not([data-keep-dark="true"] *) {
+  color: var(--adm-success-text) !important;
+}
+
+[data-admin-classic-theme="true"] :is(
+  .bg-rose-500\/10, .bg-rose-500\/15, .bg-rose-500\/20, .bg-rose-500\/25,
+  .bg-red-500\/10, .bg-red-500\/15, .bg-red-500\/20,
+  .bg-rose-950, .bg-rose-950\/40, .bg-rose-950\/50, .bg-red-900, .bg-rose-50, .bg-red-50
+):not([data-keep-dark="true"]) {
+  background-color: var(--adm-danger-bg) !important;
+  border-color: var(--adm-danger-border) !important;
+}
+[data-admin-classic-theme="true"] :is(
+  .text-rose-300, .text-rose-400, .text-rose-500, .text-rose-600, .text-rose-700,
+  .text-red-300, .text-red-400, .text-red-500, .text-red-600, .text-red-700,
+  .dark\:text-rose-300, .dark\:text-rose-400
+):not(button.bg-rose-600):not(button.bg-red-600):not([data-keep-dark="true"]):not([data-keep-dark="true"] *) {
+  color: var(--adm-danger-text) !important;
+}
+
+[data-admin-classic-theme="true"] :is(
+  .bg-amber-500\/10, .bg-amber-500\/15, .bg-amber-500\/20, .bg-amber-500\/25,
+  .bg-amber-950, .bg-amber-950\/40, .bg-amber-950\/50, .bg-amber-50, .bg-amber-100
+):not([data-keep-dark="true"]) {
+  background-color: var(--adm-warning-bg) !important;
+  border-color: var(--adm-warning-border) !important;
+}
+[data-admin-classic-theme="true"] :is(
+  .text-amber-300, .text-amber-400, .text-amber-500, .text-amber-600, .text-amber-700,
+  .dark\:text-amber-300, .dark\:text-amber-400
+):not(button.bg-amber-600):not(button.bg-amber-500):not([data-keep-dark="true"]):not([data-keep-dark="true"] *) {
+  color: var(--adm-warning-text) !important;
+}
+
+[data-admin-classic-theme="true"] :is(
+  .bg-cyan-500\/10, .bg-cyan-500\/15, .bg-cyan-500\/20,
+  .bg-sky-500\/10, .bg-sky-500\/15, .bg-sky-500\/20,
+  .bg-blue-500\/10, .bg-blue-500\/15, .bg-blue-500\/20,
+  .bg-indigo-500\/10, .bg-indigo-500\/15, .bg-indigo-500\/20,
+  .bg-purple-500\/10, .bg-purple-500\/15, .bg-purple-500\/20,
+  .bg-cyan-950, .bg-cyan-900, .bg-blue-950, .bg-indigo-950, .bg-indigo-900, .bg-purple-950
+):not([data-keep-dark="true"]) {
+  background-color: var(--adm-info-bg) !important;
+  border-color: var(--adm-info-border) !important;
+}
+[data-admin-classic-theme="true"] :is(
+  .text-cyan-300, .text-cyan-400, .text-cyan-500, .text-cyan-600, .text-cyan-700,
+  .text-sky-300, .text-sky-400, .text-sky-500, .text-sky-600, .text-sky-700,
+  .text-blue-300, .text-blue-400, .text-blue-500, .text-blue-600, .text-blue-700,
+  .text-indigo-300, .text-indigo-400, .text-indigo-500, .text-indigo-600, .text-indigo-700,
+  .text-purple-300, .text-purple-400, .text-purple-500, .text-purple-600, .text-purple-700,
+  .dark\:text-cyan-400, .dark\:text-cyan-300, .dark\:text-sky-400, .dark\:text-indigo-400, .dark\:text-blue-400, .dark\:text-purple-400
+):not([data-keep-dark="true"]):not([data-keep-dark="true"] *):not([data-admin-navy-bar="true"] *) {
+  color: var(--adm-info-text) !important;
+}
+
+/* Status dots stay vivid */
+[data-admin-classic-theme="true"] :is(span, div).rounded-full.bg-emerald-500:is(.w-1\.5, .w-2, .w-2\.5) {
+  background-color: #16A34A !important;
+}
+[data-admin-classic-theme="true"] :is(span, div).rounded-full.bg-amber-500:is(.w-1\.5, .w-2, .w-2\.5) {
+  background-color: #D97706 !important;
+}
+[data-admin-classic-theme="true"] :is(span, div).rounded-full.bg-rose-500:is(.w-1\.5, .w-2, .w-2\.5) {
+  background-color: #DC2626 !important;
+}
+[data-admin-classic-theme="true"] :is(span, div).rounded-full.bg-cyan-500:is(.w-1\.5, .w-2, .w-2\.5) {
+  background-color: var(--adm-cta-bg) !important;
+}
+
+/* Institutional Navy Footer Bar */
+[data-admin-classic-theme="true"] [data-admin-navy-bar="true"] {
+  background-color: var(--adm-navy-bar-bg) !important;
+  border-color: var(--adm-navy-bar-border) !important;
+  color: #E5E7EB !important;
+}
+[data-admin-classic-theme="true"] [data-admin-navy-bar="true"] :is(span, p, a, strong) {
+  color: #FFFFFF !important;
+}
+
+/* Recharts readable in both modes */
+[data-admin-classic-theme="true"] .recharts-cartesian-axis-tick-value,
+[data-admin-classic-theme="true"] .recharts-legend-item-text {
+  fill: var(--adm-text-secondary) !important;
+  color: var(--adm-text-secondary) !important;
+}
+[data-admin-classic-theme="true"] .recharts-cartesian-grid line {
+  stroke: var(--adm-border-subtle) !important;
+}
+
+/* Scrollbars follow active mode */
+[data-admin-classic-theme="true"] ::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+[data-admin-classic-theme="true"] ::-webkit-scrollbar-track {
+  background: transparent;
+}
+[data-admin-classic-theme="true"] ::-webkit-scrollbar-thumb {
+  background: var(--adm-scroll-thumb);
+  border-radius: 9999px;
+}
+[data-admin-classic-theme="true"] ::-webkit-scrollbar-thumb:hover {
+  background: var(--adm-scroll-thumb-hover);
+}
+
+/* ---------- 9. Modern Minimal, Sharp & Fit-All-Screens System ---------- */
+[data-admin-classic-theme="true"] {
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  letter-spacing: -0.005em;
+}
+
+/* Prevent flex/grid children inside any admin tab from overflowing horizontally */
+[data-admin-classic-theme="true"] main,
+[data-admin-classic-theme="true"] main > div,
+[data-admin-classic-theme="true"] main .grid > *,
+[data-admin-classic-theme="true"] main .flex > * {
+  min-width: 0;
+}
+
+/* Crisp, subtle borders and restrained modern elevation across cards */
+[data-admin-classic-theme="true"] main :is(.rounded-2xl, .rounded-3xl, .rounded-xl).shadow-xl,
+[data-admin-classic-theme="true"] main :is(.rounded-2xl, .rounded-3xl, .rounded-xl).shadow-2xl {
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04) !important;
+}
+
+/* Moderate, consistent rounding on oversized legacy card shells */
+[data-admin-classic-theme="true"] main .rounded-\[2\.5rem\],
+[data-admin-classic-theme="true"] main .rounded-\[2rem\] {
+  border-radius: 1rem !important;
+}
+
+/* Ensure crisp, smooth horizontal scrolling on wide data tables */
+[data-admin-classic-theme="true"] main .overflow-x-auto {
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+  scrollbar-gutter: stable;
+}
+
+/* Sharp tabular numerals and clean cell padding on all admin tables */
+[data-admin-classic-theme="true"] main table th {
+  font-size: 0.6875rem !important;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+[data-admin-classic-theme="true"] main table td {
+  vertical-align: middle;
+}
+
+/* Keep charts crisp and contained inside responsive cards */
+[data-admin-classic-theme="true"] .recharts-responsive-container,
+[data-admin-classic-theme="true"] .recharts-wrapper {
+  max-width: 100% !important;
+}
+
+/* Ensure buttons and icons stay aligned, legible, and touch-friendly */
+[data-admin-classic-theme="true"] button {
+  -webkit-tap-highlight-color: transparent;
+}
+[data-admin-classic-theme="true"] main input,
+[data-admin-classic-theme="true"] main select,
+[data-admin-classic-theme="true"] main textarea {
+  max-width: 100%;
+  min-width: 0;
+}
+
+/* Compact, clean spacing on small mobile viewports */
+@media (max-width: 640px) {
+  [data-admin-classic-theme="true"] main .p-8 {
+    padding: 1rem !important;
+  }
+  [data-admin-classic-theme="true"] main .p-7 {
+    padding: 1rem !important;
+  }
+  [data-admin-classic-theme="true"] main .p-6 {
+    padding: 0.875rem !important;
+  }
+  [data-admin-classic-theme="true"] main .gap-8 {
+    gap: 1rem !important;
+  }
+  [data-admin-classic-theme="true"] main .space-y-8 > :not([hidden]) ~ :not([hidden]) {
+    margin-top: 1.25rem !important;
+  }
+  [data-admin-classic-theme="true"] main h1 {
+    font-size: 1.2rem !important;
+    line-height: 1.3 !important;
+  }
+  [data-admin-classic-theme="true"] main h2 {
+    font-size: 1.05rem !important;
+    line-height: 1.35 !important;
+  }
+}
+
+/* Tablet polish — balanced density and readable controls */
+@media (min-width: 641px) and (max-width: 1024px) {
+  [data-admin-classic-theme="true"] main .p-8 {
+    padding: 1.25rem !important;
+  }
+}
+
+/* Smooth focus visibility for keyboard accessibility */
+[data-admin-classic-theme="true"] button:focus-visible,
+[data-admin-classic-theme="true"] a:focus-visible {
+  outline: 2px solid var(--adm-cta-bg);
+  outline-offset: 2px;
+}
+
+/* Keep SVG graphics razor sharp */
+[data-admin-classic-theme="true"] svg {
+  shape-rendering: geometricPrecision;
+}
+
+/* ============================================================================
+ * 10. SIGN-UP HERITAGE EDITORIAL SYSTEM (MATCHES "OPEN AN ACCOUNT" FLOW)
+ *     - Editorial Playfair Display serif headings (#012169 light / #F9FAFB dark)
+ *     - Tiny crisp uppercase tracked alphabetical micro-labels
+ *     - Moderate crisp card corners (0.75rem) & hairline borders
+ *     - Flat refined surfaces (no puffy drop shadows)
+ *     - Tabular numerals for balances, counts, routing, timestamps
+ *     - Preserves [data-keep-dark="true"] & full html.dark contrast
+ * ============================================================================ */
+
+[data-admin-classic-theme="true"] {
+  --adm-brand-text: #012169;
+  --adm-serif: "Playfair Display", Georgia, "Times New Roman", serif;
+  --adm-sans: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+html.dark [data-admin-classic-theme="true"] {
+  --adm-brand-text: #93C5FD;
+}
+
+/* Editorial serif headings across every admin desk */
+[data-admin-classic-theme="true"] main :is(h1, h2):not([data-keep-dark="true"] *):not(.font-mono) {
+  font-family: var(--adm-serif);
+  letter-spacing: -0.015em;
+}
+
+[data-admin-classic-theme="true"] main h1:not([data-keep-dark="true"] *) {
+  color: var(--adm-brand-text);
+  font-weight: 600;
+}
+
+html.dark [data-admin-classic-theme="true"] main h1:not([data-keep-dark="true"] *) {
+  color: var(--adm-text-primary);
+}
+
+/* Crisp "tiny alphabetical words" micro-labels, kickers & table headers */
+[data-admin-classic-theme="true"] :is(
+  main thead th,
+  main label.uppercase,
+  main .uppercase.tracking-wider,
+  main .uppercase.tracking-widest,
+  aside nav button.uppercase
+):not([data-keep-dark="true"] *) {
+  font-family: var(--adm-sans);
+  letter-spacing: 0.11em !important;
+  font-weight: 600;
+}
+
+[data-admin-classic-theme="true"] main thead th {
+  font-size: 0.65rem !important;
+  line-height: 1.25;
+  text-transform: uppercase;
+  color: var(--adm-text-muted) !important;
+  background-color: var(--adm-subtle) !important;
+  border-bottom: 1px solid var(--adm-border-default) !important;
+  padding-top: 0.625rem;
+  padding-bottom: 0.625rem;
+}
+
+/* Normalize oversized card corners down to crisp sign-up geometry */
+[data-admin-classic-theme="true"] main :is(.rounded-3xl, .rounded-\[2rem\], .rounded-\[2\.5rem\], .rounded-\[1\.75rem\]):not([data-keep-dark="true"]):not([data-keep-dark="true"] *) {
+  border-radius: 0.75rem !important;
+}
+
+[data-admin-classic-theme="true"] main .rounded-2xl:not([data-keep-dark="true"]):not([data-keep-dark="true"] *) {
+  border-radius: 0.75rem !important;
+}
+
+/* Flatten heavy floating shadows to clean institutional elevation */
+[data-admin-classic-theme="true"] main :is(.shadow-2xl, .shadow-xl, .shadow-lg):not([data-keep-dark="true"]):not([data-keep-dark="true"] *):not([role="dialog"]):not([role="dialog"] *) {
+  box-shadow: 0 1px 2px 0 rgba(17, 24, 39, 0.04) !important;
+}
+
+html.dark [data-admin-classic-theme="true"] main :is(.shadow-2xl, .shadow-xl, .shadow-lg):not([data-keep-dark="true"]):not([data-keep-dark="true"] *):not([role="dialog"]):not([role="dialog"] *) {
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.35) !important;
+}
+
+/* Tabular numerals for ledger numbers, metrics & references */
+[data-admin-classic-theme="true"] main :is(.font-mono, td, .tabular-nums) {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Crisp form inputs matching AccountCreationFlow.tsx */
+[data-admin-classic-theme="true"] main :is(input[type="text"], input[type="email"], input[type="number"], input[type="search"], input[type="password"], select, textarea):not([data-keep-dark="true"] *):focus {
+  border-color: var(--adm-cta-border) !important;
+  box-shadow: 0 0 0 2px var(--adm-focus-ring) !important;
+  outline: none;
+}
+
+/* Crisp heritage pill helper class */
+[data-admin-classic-theme="true"] .fpb-micro-label {
+  font-family: var(--adm-sans);
+  font-size: 0.625rem;
+  line-height: 1.25;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--adm-text-muted);
+}
+
+[data-admin-classic-theme="true"] .fpb-micro-label-navy {
+  font-family: var(--adm-sans);
+  font-size: 0.625rem;
+  line-height: 1.25;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--adm-brand-text);
+}
+
+/* Crisp hairline table row dividers */
+[data-admin-classic-theme="true"] main tbody tr {
+  border-bottom-color: var(--adm-border-subtle) !important;
+}
+
+[data-admin-classic-theme="true"] main tbody tr:hover {
+  background-color: var(--adm-subtle) !important;
+}
+
+/* Refined sidebar active state accent bar */
+[data-admin-classic-theme="true"] aside nav button[data-admin-active="true"] {
+  background-color: var(--adm-info-bg) !important;
+  border-color: var(--adm-info-border) !important;
+  color: var(--adm-brand-text) !important;
+  box-shadow: inset 3px 0 0 var(--adm-cta-bg);
+}
+
+/* Crisp pill buttons across header & primary action CTAs */
+[data-admin-classic-theme="true"] .fpb-pill-primary {
+  border-radius: 9999px;
+  background-color: var(--adm-cta-bg);
+  color: #FFFFFF;
+  border: 1px solid var(--adm-cta-bg);
+  font-weight: 600;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+[data-admin-classic-theme="true"] .fpb-pill-primary:hover {
+  background-color: var(--adm-cta-hover);
+  border-color: var(--adm-cta-hover);
+}
+
+[data-admin-classic-theme="true"] .fpb-pill-secondary {
+  border-radius: 9999px;
+  background-color: var(--adm-card);
+  color: var(--adm-brand-text);
+  border: 1px solid var(--adm-cta-border);
+  font-weight: 600;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+[data-admin-classic-theme="true"] .fpb-pill-secondary:hover {
+  background-color: var(--adm-panel);
+}
+
+html.dark [data-admin-classic-theme="true"] .fpb-pill-secondary {
+  border-color: var(--adm-border-default);
+}
+
+/* Subtle architectural navy top rule on cards marked .fpb-heritage-card */
+[data-admin-classic-theme="true"] .fpb-heritage-card {
+  border-top: 2px solid var(--adm-cta-bg) !important;
+}
+
+/* Refined thin hairline scrollbar for crisp institutional feel */
+[data-admin-classic-theme="true"] aside::-webkit-scrollbar,
+[data-admin-classic-theme="true"] main::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+[data-admin-classic-theme="true"] aside::-webkit-scrollbar-thumb,
+[data-admin-classic-theme="true"] main::-webkit-scrollbar-thumb {
+  background-color: var(--adm-scroll-thumb);
+  border-radius: 9999px;
+}
+
+[data-admin-classic-theme="true"] aside::-webkit-scrollbar-track,
+[data-admin-classic-theme="true"] main::-webkit-scrollbar-track {
+  background-color: var(--adm-scroll-track);
+}
+
+/* ============================================================================
+ * 11. UNIVERSAL ANTI-SLOP REFINEMENT (COLORS, INPUTS, TYPES, GRADIENTS)
+ *     - Eliminates neon cyan/teal/purple/fuchsia/pink AI defaults across all
+ *       48+ admin desks & modals
+ *     - Unifies inputs, selects, textareas & buttons to institutional standards
+ *     - Dampens harsh font-black weights & aligns tabular IBM Plex Mono figures
+ *     - Preserves [data-keep-dark="true"] (3D metal cards, previews) & dark mode
+ * ============================================================================ */
+
+[data-admin-classic-theme="true"] main :is(
+  input[type="text"],
+  input[type="email"],
+  input[type="number"],
+  input[type="search"],
+  input[type="password"],
+  input[type="url"],
+  input[type="tel"],
+  input[type="date"],
+  select,
+  textarea
+):not([data-keep-dark="true"] *) {
+  border-color: var(--adm-border-default) !important;
+  border-radius: 0.5rem !important;
+  font-family: var(--adm-sans);
+  font-size: 0.8125rem;
+  line-height: 1.4;
+}
+
+[data-admin-classic-theme="true"] main :is(
+  input[type="text"],
+  input[type="email"],
+  input[type="number"],
+  input[type="search"],
+  input[type="password"],
+  input[type="url"],
+  input[type="tel"],
+  input[type="date"],
+  select,
+  textarea
+):not([data-keep-dark="true"] *):hover:not(:disabled) {
+  border-color: var(--adm-border-strong) !important;
+}
+
+[data-admin-classic-theme="true"] main :is(input, select, textarea):disabled {
+  background-color: var(--adm-panel) !important;
+  color: var(--adm-text-subtle) !important;
+  cursor: not-allowed;
+  opacity: 0.78;
+}
+
+/* Calm neon AI-slop text colors inside admin desks into authoritative heritage tones */
+[data-admin-classic-theme="true"] main :is(
+  .text-teal-400, .text-teal-500, .text-teal-600, .text-teal-700,
+  .text-cyan-400, .text-cyan-500, .text-cyan-600, .text-cyan-700,
+  .text-indigo-400, .text-indigo-500, .text-indigo-600, .text-indigo-700,
+  .text-purple-400, .text-purple-500, .text-purple-600, .text-purple-700,
+  .text-fuchsia-400, .text-fuchsia-500, .text-fuchsia-600,
+  .text-violet-400, .text-violet-500, .text-violet-600,
+  .text-pink-400, .text-pink-500, .text-pink-600
+):not([data-keep-dark="true"] *) {
+  color: var(--adm-brand-text) !important;
+}
+
+/* Calm neon AI-slop soft tints & borders into restrained navy-blue institutional wells */
+[data-admin-classic-theme="true"] main :is(
+  .bg-teal-50, .bg-cyan-50, .bg-indigo-50, .bg-purple-50, .bg-violet-50, .bg-fuchsia-50, .bg-pink-50,
+  [class*="bg-teal-500/1"], [class*="bg-cyan-500/1"], [class*="bg-indigo-500/1"], [class*="bg-purple-500/1"],
+  [class*="bg-violet-500/1"], [class*="bg-fuchsia-500/1"], [class*="bg-pink-500/1"]
+):not([data-keep-dark="true"] *) {
+  background-color: var(--adm-info-bg) !important;
+}
+
+[data-admin-classic-theme="true"] main :is(
+  .border-teal-200, .border-cyan-200, .border-indigo-200, .border-purple-200, .border-violet-200, .border-fuchsia-200, .border-pink-200,
+  [class*="border-teal-500/"], [class*="border-cyan-500/"], [class*="border-indigo-500/"], [class*="border-purple-500/"],
+  [class*="border-violet-500/"], [class*="border-fuchsia-500/"], [class*="border-pink-500/"]
+):not([data-keep-dark="true"] *) {
+  border-color: var(--adm-info-border) !important;
+}
+
+/* Convert gaudy neon gradient bars & buttons into calm authoritative royal navy */
+[data-admin-classic-theme="true"] main :is(
+  [class*="from-teal-500"], [class*="from-cyan-500"], [class*="from-purple-500"], [class*="from-purple-600"],
+  [class*="from-indigo-500"], [class*="from-indigo-600"], [class*="from-fuchsia-500"], [class*="from-pink-500"]
+):not([data-keep-dark="true"]):not([data-keep-dark="true"] *) {
+  background-image: none !important;
+  background-color: var(--adm-cta-bg) !important;
+}
+
+/* Replace harsh weight-900 with crisp executive weight */
+[data-admin-classic-theme="true"] main .font-black:not([data-keep-dark="true"] *) {
+  font-weight: 650 !important;
+  letter-spacing: -0.012em;
+}
+
+/* Ensure crisp table density & uniform spacing across every desk */
+[data-admin-classic-theme="true"] main table {
+  border-collapse: collapse;
+  font-size: 0.8125rem;
+}
+
+[data-admin-classic-theme="true"] main table td {
+  border-color: var(--adm-border-subtle) !important;
+  vertical-align: middle;
+}
+
+/* Clean pill & badge alignment */
+[data-admin-classic-theme="true"] main span.rounded-full {
+  letter-spacing: 0.06em;
+}
+
+
+
